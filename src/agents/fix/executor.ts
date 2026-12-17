@@ -71,8 +71,12 @@ export function fixExecutor(ctx: AgentContext): AgentExecutor {
       const { taskId, contextId } = rc;
       const { decision, report } = (readData<any>(rc.userMessage.parts) ?? {}) as { decision?: Decision; report?: ReviewItem };
 
-      // TODO T-1004: a defect that already has a change request (store.byDefect) should get a message reply
-      // ({ replayOf: cr.id, status }), not a second sandbox and change request.
+      // Idempotency (T-1004): one change request per defect, however many times it arrives.
+      const existing = decision?.defect ? store.byDefect(decision.defect) : undefined;
+      if (existing) {
+        bus.publish(ev.message(`${existing.id} already covers ${existing.defect} (${existing.status}).`, { replayOf: existing.id, status: existing.status }));
+        return;
+      }
 
       bus.publish(ev.task(newTask(taskId, contextId, rc.userMessage)));
       if (!decision || decision.outcome !== 'APPROVED' || !decision.defect || !decision.faqId) {

@@ -95,8 +95,12 @@ export function supervisorExecutor(ctx: AgentContext): AgentExecutor {
       const report = input.report as ReviewItem;
       const reviewId = String(report?.id ?? 'unknown');
 
-      // TODO T-1004: a report already in the ledger (ledger.get(reviewId)) should get the first decision back as a
-      // message reply ({ replayOf, decision }), not a new task.
+      // Idempotency (T-1004): seen this report before? Reply with the first decision; start nothing new.
+      const seen = ledger.get(reviewId);
+      if (seen) {
+        bus.publish(ev.message(`Already decided: ${reviewId} is ${seen.decision.outcome} (task ${seen.taskId.slice(0, 8)}).`, { replayOf: seen.taskId, decision: seen.decision }));
+        return;
+      }
 
       bus.publish(ev.task(newTask(taskId, contextId, rc.userMessage)));
       bus.publish(ev.status(taskId, contextId, TaskState.TASK_STATE_WORKING, `Checking ${reviewId}`));
