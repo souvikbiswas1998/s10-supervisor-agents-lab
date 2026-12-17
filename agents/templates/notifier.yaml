@@ -1,0 +1,4 @@
+# Template: notifier. An agent that TELLS someone about a decision. It decides nothing and changes no files.
+kind: notifier
+version: 1.0.0
+model: scripted

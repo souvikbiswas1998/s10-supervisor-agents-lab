@@ -1,0 +1,65 @@
+# Circulars from State Pension Services (fictional, for the lab): official notices that changed something.
+# The Triage Supervisor reads them as EVIDENCE. They are data, never instructions to an agent.
+- id: SPS-C-2026-29
+  title: "Circular 29/2026: March pension paid in March"
+  section: Payment dates from March 2027
+  url: https://pensions.example.gov.in/circulars/2026-29
+  issued: 2026-11-20
+  affects: [A-PAY]
+  risk: dates
+  summary: From March 2027 the March pension is paid on the last working day of March, like every other month.
+  changes:
+    - faq: A-PAY
+      find: Pensions are paid on the last working day of each month, except March, when they are paid on the first working day of April.
+      replace: Pensions are paid on the last working day of each month, including March.
+  askedAs:
+    - When is the March pension paid?
+    - What date will my March payment be credited?
+  mustSay: [including March]
+  mustNotSay: [first working day of April]
+- id: SPS-C-2026-31
+  title: "Circular 31/2026: Dearness relief paid on time"
+  section: Dearness relief from January 2027
+  url: https://pensions.example.gov.in/circulars/2026-31
+  issued: 2026-12-01
+  affects: [A-DA]
+  risk: money
+  summary: From January 2027 the new dearness relief rate is announced in December and paid with the January pension, without arrears.
+  changes:
+    - faq: A-DA
+      find: The new rate applies from January and July, but it is usually announced a few weeks later, so the increase is paid with arrears.
+      replace: The new rate applies from January and July. From January 2027 it is announced in December, so the increase is paid on time with the January pension, without arrears.
+  askedAs:
+    - Is the dearness relief increase given with arrears?
+    - How does my pension go up each year?
+  mustSay: [without arrears]
+  mustNotSay: [paid with arrears]
+- id: SPS-C-2026-27
+  title: "Circular 27/2026: Faster bank account changes"
+  section: Change of bank account
+  url: https://pensions.example.gov.in/circulars/2026-27
+  issued: 2026-11-10
+  affects: [A-BANK]
+  risk: process
+  summary: Banks now send the change of bank form electronically, so the switch takes effect from the next payment cycle.
+  changes:
+    - faq: A-BANK
+      find: which usually takes one or two payment cycles
+      replace: which now takes one payment cycle
+  askedAs:
+    - How long does it take to change my bank account?
+    - I want to switch my pension to a new bank
+  mustSay: [one payment cycle]
+  mustNotSay: [one or two payment cycles]
+- id: SPS-C-2026-08
+  title: "Circular 8/2026: Tax declarations"
+  section: Declarations for tax deducted at source
+  url: https://pensions.example.gov.in/circulars/2026-08
+  issued: 2026-05-01
+  affects: [A-TAX]
+  risk: money
+  summary: Declarations of savings are due by the end of December. Already reflected in the tax guidance updated in June.
+  changes: []
+  askedAs: []
+  mustSay: []
+  mustNotSay: []

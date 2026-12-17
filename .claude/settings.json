@@ -1,0 +1,40 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(git push *)",
+      "Bash(npm run approve *)",
+      "Bash(npm run reject *)",
+      "Bash(npx tsx scripts/decide.ts *)",
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Edit(./src/shared/contract.ts)",
+      "Edit(./data/circulars/circulars.yaml)",
+      "Edit(./data/reports/inbox.json)",
+      "Edit(./scripts/gate.ts)",
+      "Edit(./scripts/eval.ts)",
+      "Edit(./vitest.gate.config.ts)",
+      "Edit(./tests/gate/helpers.ts)",
+      "Edit(./tests/gate/g1-triage.test.ts)",
+      "Edit(./tests/gate/g2-human-approval.test.ts)",
+      "Edit(./tests/gate/g3-guardrails.test.ts)",
+      "Edit(./tests/gate/g4-idempotency.test.ts)",
+      "Edit(./tests/gate/g5-trace.test.ts)",
+      "Edit(./tests/gate/g6-factory.test.ts)",
+      "Edit(./tests/gate/g7-eval.test.ts)",
+      "Edit(./.runs/**)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/task-scope.mjs\""
+          }
+        ]
+      }
+    ]
+  }
+}

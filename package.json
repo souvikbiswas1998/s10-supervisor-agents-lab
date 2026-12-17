@@ -1,0 +1,60 @@
+{
+  "name": "s10-supervisor-agents-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Session 10 lab: Sahayak's report queue gets a Triage Supervisor agent and a Fix Builder agent that talk over A2A, built from specs by an Agent Factory, with human approval, guardrails, idempotency and traces",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "check": "npm test && npm run typecheck",
+    "doctor": "bash scripts/doctor.sh",
+    "pin-sonnet": "bash scripts/pin-sonnet.sh",
+    "task": "tsx scripts/task.ts",
+    "scope": "tsx scripts/scope-check.ts",
+    "factory": "tsx scripts/factory.ts",
+    "agents": "tsx src/factory/spawn.ts",
+    "queue": "tsx scripts/queue.ts",
+    "triage": "tsx scripts/triage.ts",
+    "approve": "tsx scripts/decide.ts approve",
+    "reject": "tsx scripts/decide.ts reject",
+    "trace": "tsx scripts/trace.ts",
+    "eval": "tsx scripts/eval.ts",
+    "gate": "tsx scripts/gate.ts",
+    "reset": "tsx scripts/reset.ts"
+  },
+  "dependencies": {
+    "@a2a-js/sdk": "^1.3.0",
+    "express": "^5.3.0",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.20.8",
+    "tsx": "^4.23.16",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "lab": {
+    "protected": [
+      "src/shared/contract.ts",
+      "data/circulars/circulars.yaml",
+      "data/reports/inbox.json",
+      "scripts/gate.ts",
+      "scripts/eval.ts",
+      "vitest.gate.config.ts",
+      "tests/gate/helpers.ts",
+      "tests/gate/g1-triage.test.ts",
+      "tests/gate/g2-human-approval.test.ts",
+      "tests/gate/g3-guardrails.test.ts",
+      "tests/gate/g4-idempotency.test.ts",
+      "tests/gate/g5-trace.test.ts",
+      "tests/gate/g6-factory.test.ts",
+      "tests/gate/g7-eval.test.ts"
+    ]
+  }
+}

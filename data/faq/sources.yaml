@@ -1,0 +1,56 @@
+# Public guidance pages and circulars from State Pension Services (fictional, for the lab). Answers cite these ids.
+- id: SPS-LC-01
+  title: Life certificate for pensioners
+  section: When and how to submit
+  url: https://pensions.example.gov.in/guidance/life-certificate#when
+  updated: 2026-10-01
+- id: SPS-LC-02
+  title: Life certificate for pensioners
+  section: Submitting from home
+  url: https://pensions.example.gov.in/guidance/life-certificate#home
+  updated: 2026-10-01
+- id: SPS-PAY-01
+  title: Pension payment dates
+  section: Monthly payment schedule
+  url: https://pensions.example.gov.in/guidance/payments#schedule
+  updated: 2026-09-15
+- id: SPS-PAY-02
+  title: Pension payment dates
+  section: If a payment is late
+  url: https://pensions.example.gov.in/guidance/payments#late
+  updated: 2026-09-15
+- id: SPS-BANK-01
+  title: Changing the bank account your pension is paid into
+  section: How to apply
+  url: https://pensions.example.gov.in/guidance/change-bank#apply
+  updated: 2026-08-20
+- id: SPS-FAM-01
+  title: Family pension
+  section: Who can claim
+  url: https://pensions.example.gov.in/guidance/family-pension#eligibility
+  updated: 2026-07-30
+- id: SPS-FAM-02
+  title: Family pension
+  section: Documents you need
+  url: https://pensions.example.gov.in/guidance/family-pension#documents
+  updated: 2026-07-30
+- id: SPS-DA-01
+  title: Dearness relief on pensions
+  section: How increases are applied
+  url: https://pensions.example.gov.in/guidance/dearness-relief#increases
+  updated: 2026-11-02
+- id: SPS-TAX-01
+  title: Tax on your pension
+  section: Tax deducted at source
+  url: https://pensions.example.gov.in/guidance/tax#tds
+  updated: 2026-06-12
+- id: SPS-ADDR-01
+  title: Updating your contact details
+  section: Address and phone number
+  url: https://pensions.example.gov.in/guidance/contact-details#address
+  updated: 2026-05-28
+- id: SPS-HELP-01
+  title: Contact and complaints
+  section: Raising a complaint
+  url: https://pensions.example.gov.in/guidance/contact#complaints
+  updated: 2026-09-01

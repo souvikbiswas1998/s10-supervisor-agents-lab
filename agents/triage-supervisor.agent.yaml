@@ -1,0 +1,15 @@
+# The Triage Supervisor. Made by the Agent Factory from the reviewer template: only what differs is written here.
+id: triage-supervisor
+template: reviewer
+name: Sahayak Triage Supervisor
+description: Checks each resident report against the approved answers and the latest circulars, then approves, rejects or holds it for staff.
+port: 4310
+executor: triage
+skill:
+  id: triage-report
+  name: Triage a resident report
+  description: 'Send {"report": ReviewItem}. Replies APPROVED (COMPLETED), REJECTED, or INPUT_REQUIRED for staff.'
+  tags: [sahayak, reports]
+  examples: ['{"report": {"id": "rev-0001", "reason": "wrong", "...": "..."}}']
+delegates: [fix-builder]
+notify: []

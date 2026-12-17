@@ -1,0 +1,15 @@
+# The Fix Builder. Made from the builder template; the allowlist is the only thing it may ever change.
+id: fix-builder
+template: builder
+name: Sahayak Fix Builder
+description: For an approved report, builds the citation and sample data, drafts the change in a sandbox, runs the guardrails and waits for a person.
+port: 4320
+executor: prepare-fix
+skill:
+  id: prepare-fix
+  name: Prepare a fix for an approved report
+  description: 'Send {"decision": Decision, "report": ReviewItem}. Replies INPUT_REQUIRED with a READY change request, or FAILED if BLOCKED.'
+  tags: [sahayak, change-request]
+  examples: ['{"decision": {"outcome": "APPROVED", "defect": "A-PAY@SPS-C-2026-29", "...": "..."}}']
+guardrails:
+  allowedPaths: [data/faq/answers.yaml, data/faq/sources.yaml, data/eval/regression.yaml]

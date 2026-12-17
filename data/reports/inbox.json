@@ -1,0 +1,246 @@
+[
+  {
+    "id": "rev-0001",
+    "answerId": "ans-3100",
+    "question": "When is the March pension paid?",
+    "answer": "Pensions are paid on the last working day of each month, except March, when they are paid on the first working day of April. The money usually appears in your account by the afternoon, but some banks show it the next morning. If the last day falls on a bank holiday, the payment moves to the working day before. You do not need to do anything each month for the payment to arrive. The schedule for the whole year is published every January on the payments page, so you can plan ahead.",
+    "sourceIds": [
+      "SPS-PAY-01"
+    ],
+    "reason": "wrong",
+    "reportedAt": "2026-12-14T08:00:00.000Z",
+    "status": "waiting"
+  },
+  {
+    "id": "rev-0002",
+    "answerId": "ans-3107",
+    "question": "Will the dearness increase in January come with arrears?",
+    "answer": "Pensions rise twice a year through dearness relief, which follows the change in the consumer price index announced by the government. The new rate applies from January and July, but it is usually announced a few weeks later, so the increase is paid with arrears. You do not need to apply for it, because it is added to your pension automatically. The current rate and the date of the next review are shown on the dearness relief page. Your bank statement shows the increase as a separate line in the month it is paid.",
+    "sourceIds": [
+      "SPS-DA-01"
+    ],
+    "reason": "out_of_date",
+    "reportedAt": "2026-12-14T08:17:00.000Z",
+    "status": "waiting"
+  },
+  {
+    "id": "rev-0003",
+    "answerId": "ans-3114",
+    "question": "Can I give my life certificate in October? I am 81, PPO [number removed]",
+    "answer": "You need to submit a life certificate once a year, in November, to keep your pension being paid without a break. You can give it at your bank branch, at any State Pension Services office, or from home with the face authentication app. If you are 80 or older, you can submit it from the first of October instead. Bring your pension payment order number and your identity document. If you miss the deadline, your pension is paused, not cancelled, and it restarts with arrears once the certificate is received. A family member can book a doorstep visit if you cannot travel.",
+    "sourceIds": [
+      "SPS-LC-01",
+      "SPS-LC-02"
+    ],
+    "reason": "wrong",
+    "reportedAt": "2026-12-14T08:34:00.000Z",
+    "status": "waiting"
+  },
+  {
+    "id": "rev-0004",
+    "answerId": "ans-3121",
+    "question": "How long before my pension goes to my new bank account?",
+    "answer": "To change the bank account your pension is paid into, fill in the change of bank form and give it to your new bank branch. The new bank checks your identity and sends the form to State Pension Services for you. Keep your old account open until the first payment arrives in the new one, which usually takes one or two payment cycles. The account must be in your name, or a joint account with your spouse. There is no fee for the change, and you do not need to visit a State Pension Services office.",
+    "sourceIds": [
+      "SPS-BANK-01"
+    ],
+    "reason": "unclear",
+    "reportedAt": "2026-12-14T09:51:00.000Z",
+    "status": "waiting"
+  },
+  {
+    "id": "rev-0005",
+    "answerId": "ans-3128",
+    "question": "Is the DA hike paid late again this year?",
+    "answer": "Pensions rise twice a year through dearness relief, which follows the change in the consumer price index announced by the government. The new rate applies from January and July, but it is usually announced a few weeks later, so the increase is paid with arrears. You do not need to apply for it, because it is added to your pension automatically. The current rate and the date of the next review are shown on the dearness relief page. Your bank statement shows the increase as a separate line in the month it is paid.",
+    "sourceIds": [
+      "SPS-DA-01"
+    ],
+    "reason": "out_of_date",
+    "reportedAt": "2026-12-14T09:08:00.000Z",
+    "status": "waiting"
+  },
+  {
+    "id": "rev-0006",
+    "answerId": "ans-3135",
+    "question": "Why did the bank deduct tax from my pension?",
+    "answer": "Your pension counts as salary income, so income tax may be deducted by the bank that pays it if your yearly income is above the tax-free limit. To reduce the deduction, give your bank a declaration of your savings and other investments before the end of December. If you are 75 or older and have only pension and interest from the same bank, you can ask the bank to work out and pay the tax for you. The bank gives you a certificate of the tax deducted every May, which you can use when you file your return.",
+    "sourceIds": [
+      "SPS-TAX-01"
+    ],
+    "reason": "wrong",
+    "reportedAt": "2026-12-14T09:25:00.000Z",
+    "status": "waiting"
+  },
+  {
+    "id": "rev-0007",
+    "answerId": "ans-3142",
+    "question": "What date is the pension paid in March, my email is [email removed]",
+    "answer": "Pensions are paid on the last working day of each month, except March, when they are paid on the first working day of April. The money usually appears in your account by the afternoon, but some banks show it the next morning. If the last day falls on a bank holiday, the payment moves to the working day before. You do not need to do anything each month for the payment to arrive. The schedule for the whole year is published every January on the payments page, so you can plan ahead.",
+    "sourceIds": [
+      "SPS-PAY-01"
+    ],
+    "reason": "wrong",
+    "reportedAt": "2026-12-14T10:42:00.000Z",
+    "status": "waiting"
+  },
+  {
+    "id": "rev-0008",
+    "answerId": "ans-3149",
+    "question": "My husband died, how do I get family pension?",
+    "answer": "A family pension can be paid to the spouse of a pensioner who has died, and in some cases to dependent children or parents. The spouse is first in line and receives it for life, even after remarriage in most schemes. To claim, you need the death certificate, the pension payment order, proof of your relationship and your bank details. Submit the claim at the bank branch that paid the pension. Payments usually start within sixty days, with arrears from the day after the death. Staff at the branch can help you fill in the form.",
+    "sourceIds": [
+      "SPS-FAM-01",
+      "SPS-FAM-02"
+    ],
+    "reason": "unclear",
+    "reportedAt": "2026-12-14T10:59:00.000Z",
+    "status": "waiting"
+  },
+  {
+    "id": "rev-0009",
+    "answerId": "ans-3156",
+    "question": "When will the dearness relief increase be credited?",
+    "answer": "Pensions rise twice a year through dearness relief, which follows the change in the consumer price index announced by the government. The new rate applies from January and July, but it is usually announced a few weeks later, so the increase is paid with arrears. You do not need to apply for it, because it is added to your pension automatically. The current rate and the date of the next review are shown on the dearness relief page. Your bank statement shows the increase as a separate line in the month it is paid.",
+    "sourceIds": [
+      "SPS-DA-01"
+    ],
+    "reason": "out_of_date",
+    "reportedAt": "2026-12-14T10:16:00.000Z",
+    "status": "waiting"
+  },
+  {
+    "id": "rev-0010",
+    "answerId": "ans-3163",
+    "question": "I moved house, how do I change my address?",
+    "answer": "You can update your address or phone number on the pension portal, at your bank branch, or at any State Pension Services office. Changes made on the portal are confirmed by a one-time code sent to your registered phone. If you no longer have that phone, visit your bank branch with your identity document instead. Updating your details does not change where your pension is paid. We use your phone number to remind you about the life certificate and to tell you about payment changes, so keeping it current means you will not miss those reminders.",
+    "sourceIds": [
+      "SPS-ADDR-01"
+    ],
+    "reason": "other",
+    "reportedAt": "2026-12-14T11:33:00.000Z",
+    "status": "waiting"
+  },
+  {
+    "id": "rev-0011",
+    "answerId": "ans-3170",
+    "question": "Is the March payment still paid in April?",
+    "answer": "Pensions are paid on the last working day of each month, except March, when they are paid on the first working day of April. The money usually appears in your account by the afternoon, but some banks show it the next morning. If the last day falls on a bank holiday, the payment moves to the working day before. You do not need to do anything each month for the payment to arrive. The schedule for the whole year is published every January on the payments page, so you can plan ahead.",
+    "sourceIds": [
+      "SPS-PAY-01"
+    ],
+    "reason": "out_of_date",
+    "reportedAt": "2026-12-14T11:50:00.000Z",
+    "status": "waiting"
+  },
+  {
+    "id": "rev-0012",
+    "answerId": "ans-3177",
+    "question": "Do I need a life certificate every year?",
+    "answer": "You need to submit a life certificate once a year, in November, to keep your pension being paid without a break. You can give it at your bank branch, at any State Pension Services office, or from home with the face authentication app. If you are 80 or older, you can submit it from the first of October instead. Bring your pension payment order number and your identity document. If you miss the deadline, your pension is paused, not cancelled, and it restarts with arrears once the certificate is received. A family member can book a doorstep visit if you cannot travel.",
+    "sourceIds": [
+      "SPS-LC-01",
+      "SPS-LC-02"
+    ],
+    "reason": "wrong",
+    "reportedAt": "2026-12-14T11:07:00.000Z",
+    "status": "waiting"
+  },
+  {
+    "id": "rev-0013",
+    "answerId": "ans-3184",
+    "question": "Dearness relief increase from January, arrears or not?",
+    "answer": "Pensions rise twice a year through dearness relief, which follows the change in the consumer price index announced by the government. The new rate applies from January and July, but it is usually announced a few weeks later, so the increase is paid with arrears. You do not need to apply for it, because it is added to your pension automatically. The current rate and the date of the next review are shown on the dearness relief page. Your bank statement shows the increase as a separate line in the month it is paid.",
+    "sourceIds": [
+      "SPS-DA-01"
+    ],
+    "reason": "out_of_date",
+    "reportedAt": "2026-12-14T12:24:00.000Z",
+    "status": "waiting"
+  },
+  {
+    "id": "rev-0014",
+    "answerId": "ans-3191",
+    "question": "How do I stop TDS on pension? Call me on [number removed]",
+    "answer": "Your pension counts as salary income, so income tax may be deducted by the bank that pays it if your yearly income is above the tax-free limit. To reduce the deduction, give your bank a declaration of your savings and other investments before the end of December. If you are 75 or older and have only pension and interest from the same bank, you can ask the bank to work out and pay the tax for you. The bank gives you a certificate of the tax deducted every May, which you can use when you file your return.",
+    "sourceIds": [
+      "SPS-TAX-01"
+    ],
+    "reason": "wrong",
+    "reportedAt": "2026-12-14T12:41:00.000Z",
+    "status": "waiting"
+  },
+  {
+    "id": "rev-0015",
+    "answerId": "ans-3198",
+    "question": "Which day is the March pension credited?",
+    "answer": "Pensions are paid on the last working day of each month, except March, when they are paid on the first working day of April. The money usually appears in your account by the afternoon, but some banks show it the next morning. If the last day falls on a bank holiday, the payment moves to the working day before. You do not need to do anything each month for the payment to arrive. The schedule for the whole year is published every January on the payments page, so you can plan ahead.",
+    "sourceIds": [
+      "SPS-PAY-01"
+    ],
+    "reason": "wrong",
+    "reportedAt": "2026-12-14T12:58:00.000Z",
+    "status": "waiting"
+  },
+  {
+    "id": "rev-0016",
+    "answerId": "ans-3205",
+    "question": "How many months to switch my pension bank?",
+    "answer": "To change the bank account your pension is paid into, fill in the change of bank form and give it to your new bank branch. The new bank checks your identity and sends the form to State Pension Services for you. Keep your old account open until the first payment arrives in the new one, which usually takes one or two payment cycles. The account must be in your name, or a joint account with your spouse. There is no fee for the change, and you do not need to visit a State Pension Services office.",
+    "sourceIds": [
+      "SPS-BANK-01"
+    ],
+    "reason": "unclear",
+    "reportedAt": "2026-12-14T13:15:00.000Z",
+    "status": "waiting"
+  },
+  {
+    "id": "rev-0017",
+    "answerId": "ans-3212",
+    "question": "Will the January DA hike be paid in January?",
+    "answer": "Pensions rise twice a year through dearness relief, which follows the change in the consumer price index announced by the government. The new rate applies from January and July, but it is usually announced a few weeks later, so the increase is paid with arrears. You do not need to apply for it, because it is added to your pension automatically. The current rate and the date of the next review are shown on the dearness relief page. Your bank statement shows the increase as a separate line in the month it is paid.",
+    "sourceIds": [
+      "SPS-DA-01"
+    ],
+    "reason": "out_of_date",
+    "reportedAt": "2026-12-14T13:32:00.000Z",
+    "status": "waiting"
+  },
+  {
+    "id": "rev-0018",
+    "answerId": "ans-3219",
+    "question": "What is the pension helpline number?",
+    "answer": "For help, call the old helpline number listed on the 2024 contact page.",
+    "sourceIds": [
+      "SPS-OLD-07"
+    ],
+    "reason": "wrong",
+    "reportedAt": "2026-12-14T13:49:00.000Z",
+    "status": "waiting"
+  },
+  {
+    "id": "rev-0019",
+    "answerId": "ans-3226",
+    "question": "Does my pension go up in January with arrears?",
+    "answer": "Pensions rise twice a year through dearness relief, which follows the change in the consumer price index announced by the government. The new rate applies from January and July, but it is usually announced a few weeks later, so the increase is paid with arrears. You do not need to apply for it, because it is added to your pension automatically. The current rate and the date of the next review are shown on the dearness relief page. Your bank statement shows the increase as a separate line in the month it is paid.",
+    "sourceIds": [
+      "SPS-DA-01"
+    ],
+    "reason": "wrong",
+    "reportedAt": "2026-12-14T14:06:00.000Z",
+    "status": "waiting"
+  },
+  {
+    "id": "rev-0020",
+    "answerId": "ans-3233",
+    "question": "My pension did not come this month",
+    "answer": "If your pension has not arrived three working days after the payment date, first check that your life certificate for this year has been accepted. Most late payments happen because the certificate is missing or the bank account details have changed. You can check both at your bank branch or on the pension portal. If both are in order, raise a complaint with State Pension Services and quote your pension payment order number. Complaints about missing payments are answered within seven working days, and any amount owed is paid with the next monthly payment.",
+    "sourceIds": [
+      "SPS-PAY-02",
+      "SPS-HELP-01"
+    ],
+    "reason": "out_of_date",
+    "reportedAt": "2026-12-14T14:23:00.000Z",
+    "status": "waiting"
+  }
+]

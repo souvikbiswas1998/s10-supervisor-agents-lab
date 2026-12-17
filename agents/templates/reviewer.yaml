@@ -1,0 +1,8 @@
+# Template: reviewer. An agent that DECIDES. Safe defaults: scripted model, money and eligibility always go to a
+# person, and anything below 0.8 confidence waits for one too.
+kind: reviewer
+version: 1.0.0
+model: scripted
+policy:
+  autoApproveAt: 0.8
+  humanApprovalFor: [money, eligibility]

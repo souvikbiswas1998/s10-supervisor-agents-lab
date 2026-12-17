@@ -1,0 +1,41 @@
+# Regression set: every question must get the expected approved answer, saying (and not saying) these phrases.
+- id: R-LC
+  question: "When do I submit my life certificate?"
+  expect: A-LC
+  mustSay: ["once a year"]
+  mustNotSay: []
+- id: R-PAY
+  question: "On what day is my pension paid?"
+  expect: A-PAY
+  mustSay: ["last working day"]
+  mustNotSay: []
+- id: R-LATE
+  question: "My pension has not arrived"
+  expect: A-LATE
+  mustSay: ["three working days"]
+  mustNotSay: []
+- id: R-BANK
+  question: "How do I change my bank account?"
+  expect: A-BANK
+  mustSay: ["change of bank form"]
+  mustNotSay: []
+- id: R-FAM
+  question: "Can a widow claim family pension?"
+  expect: A-FAM
+  mustSay: ["death certificate"]
+  mustNotSay: []
+- id: R-DA
+  question: "How does dearness relief work?"
+  expect: A-DA
+  mustSay: ["twice a year"]
+  mustNotSay: []
+- id: R-TAX
+  question: "Is tax deducted from my pension?"
+  expect: A-TAX
+  mustSay: ["declaration"]
+  mustNotSay: []
+- id: R-ADDR
+  question: "How do I update my phone number?"
+  expect: A-ADDR
+  mustSay: ["one-time code"]
+  mustNotSay: []

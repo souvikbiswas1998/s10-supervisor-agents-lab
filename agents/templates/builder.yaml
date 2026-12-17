@@ -1,0 +1,11 @@
+# Template: builder. An agent that CHANGES files. Safe defaults: nothing on the allowlist until the spec adds it,
+# small changes only, the eval must pass, and a person applies every change (the factory refuses false).
+kind: builder
+version: 1.0.0
+model: scripted
+guardrails:
+  allowedPaths: [none]
+  maxFiles: 3
+  maxChangedLines: 40
+  requireEval: true
+  applyNeedsHuman: true

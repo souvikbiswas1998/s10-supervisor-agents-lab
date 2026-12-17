@@ -1,0 +1,76 @@
+# Approved answers (carried over from Session 9). The Fix Builder agent may PROPOSE changes here; a person applies them.
+# `match` lists the words a question needs (any one of each group). `sources` are ids from sources.yaml.
+- id: A-LC
+  match: [[life certificate, jeevan, alive, proof of life]]
+  sources: [SPS-LC-01, SPS-LC-02]
+  answer: >-
+    You need to submit a life certificate once a year, in November, to keep your pension being paid without a break.
+    You can give it at your bank branch, at any State Pension Services office, or from home with the face
+    authentication app. If you are 80 or older, you can submit it from the first of October instead. Bring your
+    pension payment order number and your identity document. If you miss the deadline, your pension is paused, not
+    cancelled, and it restarts with arrears once the certificate is received. A family member can book a doorstep
+    visit if you cannot travel.
+- id: A-PAY
+  match: [[when, date, day], [paid, payment, credited, pension come]]
+  sources: [SPS-PAY-01]
+  answer: >-
+    Pensions are paid on the last working day of each month, except March, when they are paid on the first working
+    day of April. The money usually appears in your account by the afternoon, but some banks show it the next
+    morning. If the last day falls on a bank holiday, the payment moves to the working day before. You do not need
+    to do anything each month for the payment to arrive. The schedule for the whole year is published every January
+    on the payments page, so you can plan ahead.
+- id: A-LATE
+  match: [[late, not received, not come, not arrived, not credited, missing, did not get, didn't get]]
+  sources: [SPS-PAY-02, SPS-HELP-01]
+  answer: >-
+    If your pension has not arrived three working days after the payment date, first check that your life
+    certificate for this year has been accepted. Most late payments happen because the certificate is missing or the
+    bank account details have changed. You can check both at your bank branch or on the pension portal. If both are
+    in order, raise a complaint with State Pension Services and quote your pension payment order number. Complaints
+    about missing payments are answered within seven working days, and any amount owed is paid with the next monthly
+    payment.
+- id: A-BANK
+  match: [[bank, account], [change, switch, new, move]]
+  sources: [SPS-BANK-01]
+  answer: >-
+    To change the bank account your pension is paid into, fill in the change of bank form and give it to your new
+    bank branch. The new bank checks your identity and sends the form to State Pension Services for you. Keep your
+    old account open until the first payment arrives in the new one, which usually takes one or two payment cycles.
+    The account must be in your name, or a joint account with your spouse. There is no fee for the change, and you
+    do not need to visit a State Pension Services office.
+- id: A-FAM
+  match: [[family pension, spouse, widow, widower, husband died, wife died]]
+  sources: [SPS-FAM-01, SPS-FAM-02]
+  answer: >-
+    A family pension can be paid to the spouse of a pensioner who has died, and in some cases to dependent children
+    or parents. The spouse is first in line and receives it for life, even after remarriage in most schemes. To
+    claim, you need the death certificate, the pension payment order, proof of your relationship and your bank
+    details. Submit the claim at the bank branch that paid the pension. Payments usually start within sixty days,
+    with arrears from the day after the death. Staff at the branch can help you fill in the form.
+- id: A-DA
+  match: [[increase, dearness, hike, raise, go up]]
+  sources: [SPS-DA-01]
+  answer: >-
+    Pensions rise twice a year through dearness relief, which follows the change in the consumer price index
+    announced by the government. The new rate applies from January and July, but it is usually announced a few weeks
+    later, so the increase is paid with arrears. You do not need to apply for it, because it is added to your
+    pension automatically. The current rate and the date of the next review are shown on the dearness relief page.
+    Your bank statement shows the increase as a separate line in the month it is paid.
+- id: A-TAX
+  match: [[tax, tds, deduct, form 16]]
+  sources: [SPS-TAX-01]
+  answer: >-
+    Your pension counts as salary income, so income tax may be deducted by the bank that pays it if your yearly
+    income is above the tax-free limit. To reduce the deduction, give your bank a declaration of your savings and
+    other investments before the end of December. If you are 75 or older and have only pension and interest from the
+    same bank, you can ask the bank to work out and pay the tax for you. The bank gives you a certificate of the tax
+    deducted every May, which you can use when you file your return.
+- id: A-ADDR
+  match: [[address, phone, mobile, contact details, moved house]]
+  sources: [SPS-ADDR-01]
+  answer: >-
+    You can update your address or phone number on the pension portal, at your bank branch, or at any State Pension
+    Services office. Changes made on the portal are confirmed by a one-time code sent to your registered phone. If
+    you no longer have that phone, visit your bank branch with your identity document instead. Updating your details
+    does not change where your pension is paid. We use your phone number to remind you about the life certificate
+    and to tell you about payment changes, so keeping it current means you will not miss those reminders.
