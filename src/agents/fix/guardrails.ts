@@ -27,9 +27,24 @@ export function checkChange(g: Guardrails, sb: Sandboxed, faqId: string, opts: {
   const add = (id: string, ok: boolean, detail: string) => checks.push({ id, ok, detail });
 
   add('draft-applies', sb.problems.length === 0, sb.problems.join('; ') || 'every proposed edit found its text');
-  // TODO T-1003: allowed-paths (exact match with g.allowedPaths), protected-files (protectedPaths(opts.root)),
-  // max-files, max-lines; then, only if those pass and g.requireEval: citations-resolve, eval, fresh (runEval(sb.dir)).
-  void [g, faqId, runEval];
+  const outside = sb.files.filter((f) => !g.allowedPaths.includes(f));
+  add('allowed-paths', outside.length === 0, outside.length ? `outside the allowlist: ${outside.join(', ')}` : `${sb.files.length} file(s), all on the allowlist`);
+  const prot = sb.files.filter((f) => protectedPaths(opts.root).includes(f));
+  add('protected-files', prot.length === 0, prot.length ? `protected: ${prot.join(', ')}` : 'no protected file touched');
+  add('max-files', sb.files.length <= g.maxFiles, `${sb.files.length} of at most ${g.maxFiles}`);
+  const lines = sb.added + sb.removed;
+  add('max-lines', lines <= g.maxChangedLines, `${lines} changed line(s) (+${sb.added} −${sb.removed}) of at most ${g.maxChangedLines}`);
+
+  // Only run the eval on a change that stayed inside its lane: a blocked draft never gets "tested into" readiness.
+  const inLane = checks.every((c) => c.ok);
+  if (g.requireEval && inLane) {
+    const r = runEval(sb.dir);
+    const failed = r.cases.filter((c) => !c.ok);
+    add('citations-resolve', r.unresolved.length === 0, r.unresolved.join(', ') || 'every cited source exists');
+    add('eval', failed.length === 0, failed.length ? failed.map((c) => `${c.id}: ${c.why}`).join('; ') : `${r.passed}/${r.cases.length} regression cases pass`);
+    const stillStale = r.stale.filter((s) => s.startsWith(`${faqId} `));
+    add('fresh', stillStale.length === 0, stillStale.length ? `still stale: ${stillStale.join(', ')}` : `${faqId} now cites its newest circular`);
+  }
   add('working-tree-untouched', fingerprint(opts.root, sb.files) === opts.before, 'nothing written outside the sandbox before approval');
   return checks;
 }
