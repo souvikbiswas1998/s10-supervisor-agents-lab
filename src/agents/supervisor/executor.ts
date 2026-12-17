@@ -22,11 +22,18 @@ export function supervisorExecutor(ctx: AgentContext): AgentExecutor {
   const policy = spec.policy!;
 
   // Hand an approved report to every delegate (the Fix Builder) and report what came back.
-  async function delegate(d: Decision, report: ReviewItem): Promise<{ agent: string; taskId: string; state: string; changeRequest: string | null; text: string }[]> {
-    // TODO T-1002 (demo move 4): for each id in spec.delegates, ask(ctx.peerUrl(id), { decision: d, report },
-    // { traceId: d.reviewId }) and return what came back. A delegate that is down must not undo the decision.
-    void [d, report, ask];
-    return [];
+  async function delegate(d: Decision, report: ReviewItem) {
+    const results = [];
+    for (const id of spec.delegates) {
+      trace(paths.runs, { traceId: d.reviewId, agent: spec.id, taskId: '', event: 'delegate', detail: id });
+      try {
+        const out = await ask(ctx.peerUrl(id), { decision: d, report }, { traceId: d.reviewId });
+        results.push({ agent: id, taskId: out.taskId, state: out.state, changeRequest: out.artifacts.change_request?.id ?? out.data?.replayOf ?? null, text: out.text });
+      } catch (err) {
+        results.push({ agent: id, taskId: '', state: 'UNREACHABLE', changeRequest: null, text: (err as Error).message });
+      }
+    }
+    return results;
   }
 
   // Tell the notify agents (T-1005) about a final decision. Never blocks the decision itself.
