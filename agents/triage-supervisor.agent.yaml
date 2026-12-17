@@ -12,4 +12,4 @@ skill:
   tags: [sahayak, reports]
   examples: ['{"report": {"id": "rev-0001", "reason": "wrong", "...": "..."}}']
 delegates: [fix-builder]
-notify: []
+notify: [resident-notifier]

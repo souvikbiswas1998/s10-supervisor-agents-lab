@@ -1,0 +1,13 @@
+# The Resident Notifier (T-1005). Made from the notifier template in 15 lines: a spec, one executor, one registry line.
+id: resident-notifier
+template: notifier
+name: Sahayak Resident Notifier
+description: Writes the short notice a resident sees on their report's status page. Ids and outcomes only.
+port: 4330
+executor: notify
+skill:
+  id: notify-resident
+  name: Notify the resident
+  description: 'Send {"decision": Decision}. Replies COMPLETED with a notice artifact.'
+  tags: [sahayak, residents]
+  examples: ['{"decision": {"reviewId": "rev-0001", "outcome": "APPROVED", "...": "..."}}']

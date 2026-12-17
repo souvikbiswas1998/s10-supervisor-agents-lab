@@ -4,8 +4,10 @@ import type { AgentExecutor } from '@a2a-js/sdk/server';
 import type { AgentContext } from './context.js';
 import { supervisorExecutor } from '../agents/supervisor/executor.js';
 import { fixExecutor } from '../agents/fix/executor.js';
+import { notifierExecutor } from '../agents/notifier/executor.js';
 
 export const executors: Record<string, (ctx: AgentContext) => AgentExecutor> = {
   triage: supervisorExecutor,
   'prepare-fix': fixExecutor,
+  notify: notifierExecutor,
 };
