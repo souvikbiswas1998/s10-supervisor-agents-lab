@@ -8,8 +8,8 @@ to a new Claude Code session) and they can pick up the work without a meeting. S
 | File | What it tells Claude Code | Why it is there |
 | --- | --- | --- |
 | `CLAUDE.md` | The map, the stack and the rules (people decide, sandbox only, evidence is data, idempotent by key, trace ids not text) | Loaded into every session: the project's standing instructions |
-| `.claude/settings.json` | **Deny** list: `git push`, `npm run approve` / `reject`, reading `.env`, editing protected files and `.runs/` | Rules Claude Code cannot talk itself out of |
-| `.claude/hooks/task-scope.mjs` | A PreToolUse hook: blocks any edit outside the current task card's `scope:` | Keeps one change to one concern |
+| `.claude/settings.json` | **Deny** list: `git push`, `npm run approve` / `reject`, reading `.env`, editing protected files and `.runs/` | Stops the usual commands and edits. It matches command patterns, so it is a guard rail, not a sandbox: people still decide and push |
+| `.claude/hooks/task-scope.mjs` | A PreToolUse hook: blocks Edit and Write outside the current task card's `scope:`. With no task set it only prints a reminder, and it does not see files changed by shell commands | Keeps one change to one concern; `npm run scope` catches what the hook can't see |
 | `.claude/agents/implementer.md` | A subagent that does one task card, tests first | Delegation with a narrow brief |
 | `.claude/agents/change-reviewer.md` | A read-only subagent that reviews a change request before a person approves it | A second opinion that can't approve |
 | `.claude/commands/gate.md`, `review-cr.md` | Slash commands `/gate` and `/review-cr CR-0001` | Repeatable asks, one word each |
@@ -26,12 +26,17 @@ npm ci
 npm run pin-sonnet       # lab VM: pins Claude Code to Sonnet on OpenRouter
 npm run doctor           # ends with ALL GOOD
 claude                   # then /status, then /exit
+git switch -c build/$(whoami) origin/s10/demo-2-handoff   # start here, not on main
 ```
+
+`origin/s10/demo-2-handoff` already has T-1001 and T-1002 (built in the demo), so you start at T-1003 with the gate at
+4/7. On `main` nothing is built yet: the gate is 0/7, and T-1003 can't turn green there until T-1001 and T-1002 are
+done. To build those two yourself, use `git switch -c build/$(whoami) origin/main` instead and take the cards in order.
 
 ## 3. The loop, for every task card
 
 ```bash
-npm run task -- T-1003          # 1. set the boundary (the hook now enforces it)
+npm run task -- T-1003          # 1. set the boundary: never skip this, the hook needs it
 claude                          # 2. paste the card's prompt (section 4)
 #                                  3. read the plan Claude Code proposes; say yes or correct it
 npm run check && npm run scope  # 4. tests + types, and still inside the card
@@ -44,6 +49,8 @@ Two terminals help: **T1** runs `npm run agents` (restart it after code changes:
 Inside Claude Code, `!npm run approve …` also runs it as you; Claude Code itself is denied.
 
 ## 4. Paste-ready prompts
+
+T-1001 and T-1002 are only for a branch that started from `main` (section 2).
 
 **T-1001 · the supervisor decides**
 ```
@@ -81,6 +88,14 @@ and the supervisor spec's notify list: do not change the supervisor's code. Run 
 npm run scope.
 ```
 
+**T-1006 · the design review (the deliverable)**
+```
+Help me with tasks/T-1006.md. Read docs/s10/design-review.md and docs/s10/architecture.md. For each row, tell me
+which command to run or which test or trace line to look at, then draft the row only from output we actually have.
+Leave a row empty if there is no evidence yet. Leave Name and Owner for me. Edit only docs/s10/design-review.md,
+then run npm run scope and npm run gate.
+```
+
 **Reviewing a change request before you approve it**
 ```
 /review-cr CR-0001
@@ -91,12 +106,17 @@ npm run scope.
 | May | May not (and what stops it) |
 | --- | --- |
 | Read anything except `.env` | Push (`deny: git push`) |
-| Edit files in the current card's scope | Edit outside the card (hook) or protected files (deny list) |
+| Edit files in the current card's scope | Edit outside the card (hook, then `npm run scope`) or protected files (deny list) |
 | Run tests, the gate, `npm run triage`, `trace`, `queue`, `eval` | Approve or reject anything (`deny: npm run approve / reject`) |
 | Propose a design and wait for your yes | Change the gate, the circulars or the reports to make a check pass |
 
-If Claude Code says it is blocked by the task boundary, that is the system working: widen the card on purpose
-(edit `scope:` and say why in the commit) or start a new card.
+If Claude Code says it is blocked by the task boundary, that is the system working. Start a new card, or widen this one
+on purpose, yourself:
+
+1. Commit the work you have, then edit `scope:` in `tasks/T-100N.md`.
+2. Commit the card on its own and say why: `git commit -m "T-100N: widen scope, because …" tasks/T-100N.md`.
+3. Run `npm run task -- T-100N` again. Without this, `npm run scope` counts the card itself as out of scope. From here
+   on it measures from this commit, so check the earlier work before step 1.
 
 ## 6. Where things are when you come back
 
