@@ -1,0 +1,21 @@
+The case: A retail team of eight must merge three separately generated modules (order capture, inventory, notification) into one release before a four-day promotion expected to triple order volume. Last year’s broken checkout dropped about 400 orders on the opening afternoon: one module treated a zero-quantity line as an error, the other silently dropped it. Outcome: 0 regressions, 1 cross-module mismatch caught and fixed before merge, a record of what the assistant got wrong, shipped two days early with before/after evidence.
+
+I want you to write a Task. the format will be T-Sample.md like. Also, You can add another section name "Explanation" where the reason of issue and fix solution discussed.
+
+Further, I want you to take context as per as needed to fix the edge cases also. You can check the md files if needed. If you have any queries go through the code base with another agent for detail investigation and then supervise to get actual data. Ask me if you have any doubt or queries.
+
+Store the created task in "tasks" folder.
+
+-------------------------------------------------------------
+Q: This workspace is the Sahayak lab and has no retail modules. Is the task card meant to be a standalone card for a separate retail project, or should it target this workspace?
+A: Adapt to Sahayak lab - Translate the scenario into this project’s existing agent/task architecture.
+Q: What should the agreed behavior be for a zero-quantity line?
+A: Reject the order - Validation fails explicitly; no inventory or notification side effects.
+Q: What should “record of what the assistant got wrong” capture?
+A: Both - Capture both, with separate records.
+Q: What promotion date and triple-volume pass threshold should the card specify?
+A: Use explicit placeholders - Keep date and measurable load/reliability threshold as items the team must set before execution.
+Q: How should the retail case map to this Sahayak lab, which has no order, inventory, or notification feature?
+A: Reframe the defect - Make this a Sahayak task about consistent zero/empty-value handling across existing agents and contracts.
+Q: T-1001 already names the Supervisor decision task. Should this Fix Builder card use T-1007 instead?
+A: T-2001
